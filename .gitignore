@@ -1,0 +1,10 @@
+Tracepath-*.json
+*.zip
+.env
+.env.*
+node_modules/
+__pycache__/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db

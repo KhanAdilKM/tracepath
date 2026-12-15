@@ -1,0 +1,151 @@
+"""Tracepath pixel sprites. All art uses integer coordinates on small grids."""
+from PIL import Image,ImageDraw
+from pathlib import Path
+out=Path(__file__).resolve().parents[1]/'assets'
+def start(s=32):
+    global im,d
+    im=Image.new('RGBA',(s,s))
+    d=ImageDraw.Draw(im)
+def save(name):
+    im.save(out/(name+'.png'))
+def box(x,y,w,h,c): d.rectangle((x,y,x+w-1,y+h-1),fill=c)
+def poly(c,*p):d.polygon(p,fill=c)
+def line(c,*p,w=1):d.line(p,c,w)
+def frame(x,y,w,h,c,n=1):
+    box(x+n,y,w-n*2,h,c);box(x,y+n,w,h-2*n,c)
+def coin(x,y,r,c):d.ellipse((x-r,y-r,x+r,y+r),fill=c)
+ink='#0c1223'
+white='#e7fff9'
+mint='#63ffd2'
+def terminal():
+    start()
+    frame(1,4,30,24,'#07141f',2)
+    frame(2,5,28,21,'#20706b',2)
+    frame(2,4,28,20,'#34c89d',2)
+    frame(2,4,27,18,mint,2)
+    box(5,5,15,1,'#bcfff0')
+    box(3,6,1,3,white)
+    frame(4,7,24,15,'#268e83')
+    frame(4,8,24,14,'#062734')
+    box(5,9,22,1,'#0e1925')
+    for i in range(3):
+        box(8+i*2,11+i,2,2,mint);box(8+i*2,17-i,2,2,mint)
+    box(14,14,1,2,white)
+    box(17,17,7,2,'#43e7b3')
+    box(25,5,2,1,'#248d7c')
+    box(22,5,2,1,'#248d7c')
+    box(6,23,7,1,'#79e3bc')
+    box(7,26,3,1,'#125b5b');box(22,26,3,1,'#125b5b')
+    save('linux')
+def networking():
+    start()
+    box(15,10,2,9,'#4bb6ff')
+    box(7,16,18,2,'#64baff')
+    for x in (7,23):box(x,16,2,5,'#64baff')
+    box(10,16,10,1,'#a9e7ff')
+    for x,y in [(1,19),(17,19),(9,2)]:
+        frame(x,y,14,11,'#162850')
+        frame(x,y,14,10,'#3778e0')
+        frame(x,y,13,9,'#6fc7ff')
+        box(x+1,y,9,1,'#cbf2ff')
+        box(x+1,y+1,1,5,'#9ee8ff')
+        box(x+2,y+2,10,6,'#16305e')
+        box(x+2,y+2,10,1,'#235196')
+        box(x+2,y+2,5,1,'#357fdc')
+        box(x+2,y+3,3,1,'#357fdc')
+        box(x+2,y+4,1,1,'#357fdc')
+        box(x+5,y+10,4,2,'#4787f3')
+        box(x+3,y+11,8,1,'#77cfff')
+        box(x+12,y+8,1,1,'#cbf2ff')
+    save('network')
+def shield():
+    start()
+    poly('#6134ab',(3,6),(16,1),(29,6),(29,17),(26,23),(22,27),(16,31),(10,27),(6,22),(3,17))
+    poly('#c08bff',(3,6),(16,1),(28,6),(28,16),(25,22),(21,26),(16,29),(10,25),(6,20),(3,16))
+    line('#f1d3ff',(3,10),(3,6),(16,1),(23,4),w=2)
+    poly('#7d48d1',(6,8),(16,4),(25,8),(25,15),(23,20),(16,26),(9,20),(6,15))
+    poly('#532997',(16,4),(25,8),(25,15),(23,20),(16,26))
+    line('#32165f',(6,14),(6,8),(16,4),(25,8))
+    coin(16,13,3,'#332056')
+    poly('#321758',(16,13),(19,21),(13,21))
+    coin(15,12,3,'#ebd7ff')
+    poly('#d6b0ff',(15,13),(18,20),(13,20))
+    box(14,10,2,2,'#fff1ff')
+    save('security')
+def lens():
+    start()
+    line('#8e402d',(13,19),(4,28),w=6)
+    line('#fb9143',(12,19),(3,28),w=4)
+    line('#ffdd88',(12,17),(2,27),w=2)
+    line('#763934',(10,18),(14,22),w=2)
+    for rad,c,y in [(11,'#ae5035',13),(11,'#ffae5b',12),(9,'#ffdb8c',12),(8,'#b15c39',12),(7,'#302435',12)]:coin(19,y,rad,c)
+    line('#ffecb7',(9,10),(10,7),(14,3),(18,2),w=2)
+    poly('#5a4141',(13,12),(15,8),(20,6),(23,7),(14,16))
+    line('#fff0be',(14,12),(15,9),(18,8),w=2)
+    box(14,14,1,1,white)
+    save('osint')
+def disk():
+    start()
+    frame(3,3,26,27,'#942c64',2)
+    frame(3,3,25,25,'#ec568c',2)
+    box(4,4,22,1,'#ff9bb2')
+    box(3,5,1,18,'#ffacc9')
+    box(7,3,17,11,'#6b2551')
+    box(9,3,13,10,'#ffc1d2')
+    box(10,4,10,1,'#fee7ed');box(16,5,4,7,'#7a2754')
+    frame(6,16,19,12,'#ac3c70')
+    box(7,17,17,11,'#ffc6d3')
+    box(7,17,17,3,'#ff88a2')
+    for i in range(2):box(9,22+3*i,12,1,'#c35985')
+    box(4,25,2,2,'#642045');box(25,25,2,2,'#642045')
+    save('disk')
+def bag():
+    start()
+    frame(10,4,12,8,'#c98633');frame(10,4,11,7,'#ffda74')
+    box(12,6,8,4,'#221735')
+    frame(1,10,30,18,'#a7622f',2)
+    frame(1,9,30,17,'#e89837',2)
+    box(2,17,28,3,'#a5592a');box(3,20,26,5,'#ffc351')
+    frame(1,9,30,9,'#ffce56',2)
+    box(3,9,26,1,'#ffef9d');box(2,11,1,5,'#ffec90')
+    for x in (6,23):
+        box(x,9,3,17,'#994f29')
+        box(x,9,2,16,'#be7030')
+        box(x-1,15,5,6,'#854b2e')
+        box(x-1,15,5,5,'#fff198')
+        box(x,16,3,2,'#ffb638')
+    save('briefcase')
+def logo():
+    start(22)
+    poly('#44e8b0',(1,2),(3,2),(7,6),(14,6),(18,2),(20,2),(20,16),(18,16),(18,18),(15,18),(15,20),(6,20),(6,18),(3,18),(3,16),(1,16))
+    box(2,2,2,2,mint);box(17,2,2,2,mint)
+    box(4,9,14,7,'#09241e')
+    box(3,10,16,5,'#09241e')
+    line(mint,(6,10),(8,12),(6,14),w=1)
+    line(mint,(7,10),(9,12),(7,14),w=1)
+    box(11,13,5,2,mint)
+    save('brand')
+def avatar():
+    for i,(hilite,med,low,dim) in enumerate([('#e4c4ff','#a67bfa','#603abc','#352461'),('#a9fcf1','#39dcb4','#159082','#114657'),('#ffdd95','#ffa052','#c45246','#641e41'),('#b3ecff','#50acff','#4648a6','#29255e')]):
+        start(28)
+        coin(14,14,14,dim)
+        poly(low,(1,26),(7,20),(4,16),(5,4),(8,4),(11,7),(17,7),(21,4),(23,4),(23,16),(21,20),(26,26))
+        poly(med,(5,13),(5,4),(8,4),(11,7),(17,7),(21,4),(23,4),(23,14),(17,11),(10,11))
+        line(hilite,(5,11),(5,4),(7,4),(11,7),(17,7),(21,4),(23,4))
+        frame(6,10,16,11,dim,2)
+        frame(6,12,16,9,ink,2)
+        box(9,14,2,4,mint);box(17,14,2,4,mint)
+        box(3,12,2,6,hilite);box(23,12,2,6,med)
+        box(4,12,2,6,low);box(22,12,2,6,low)
+        box(9,21,11,1,hilite);box(10,22,9,1,med)
+        save('avatar'+str(i))
+def stats():
+    for name,pal,rows in [
+        ('bolt',['#f79528','#ffd44a','#fff0a1'],['        ccc','       cccb','      ccbbb','     ccbbb','    ccbbba','   ccbbbba','  ccbbbbbbbbbb',' cbbbbbbbbbbba',' abbbbbbbbbba',' aaaaabbbbba','     abbbaa','    abbbba','    abbba','   abbba','   aba','  aa']),
+        ('fire',['#ef5339','#ff8834','#ffda61','#ffe996'],['       a','       aa','      aba','      abba','     abbba','  a aabbbba a','  aaabbbbbbba',' abbbbccbbbbaa',' abbbbcccbabbaa','abbbbcccccbbaaa','abbbcccccccbbaa','aabbccdcccbbbaa',' aabbcddcccbba','  aabcccccbba','   aabbbbaaa','     aaaaa'])]:
+        start(16)
+        for y,row in enumerate(rows):
+            for x,ch in enumerate(row):
+                if ch!=' ':box(x,y,1,1,pal[ord(ch)-97])
+        save(name)
+terminal();networking();shield();lens();disk();bag();logo();avatar();stats()
